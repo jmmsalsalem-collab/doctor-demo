@@ -3,9 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 
 import { ThemeApplier } from "@/components/theme-applier";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
-import { ChatWidget } from "@/components/chat-widget";
+import { AppShell } from "@/components/app-shell";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -19,9 +17,9 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "ClearHealth Clinic — Modern Care, Powered by AI",
+  title: "ClearHealth Clinic — Practice CRM",
   description:
-    "ClearHealth Clinic offers modern primary care, preventive medicine, chronic disease management, mental wellness, lab work, and telehealth — with an AI health assistant available 24/7.",
+    "ClearHealth Clinic practice-management CRM: patients, appointments, billing, staff, records, and an AI assistant — a demo template for medical practices.",
 };
 
 export default function RootLayout({
@@ -31,14 +29,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} flex min-h-screen flex-col antialiased`}
-      >
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <ThemeApplier />
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
-        <ChatWidget />
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

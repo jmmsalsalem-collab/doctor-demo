@@ -1,44 +1,38 @@
-# ClearHealth Clinic — AI-Powered Medical Clinic Demo
+# ClearHealth Clinic — Practice Management CRM (Demo)
 
-A polished, mobile-responsive demo for a modern medical practice, built to showcase an AI health assistant, online booking, a patient portal, and a fully customizable white-label template.
+A polished, fully responsive **practice-management CRM** demo for a medical clinic / doctor's office — the kind of dashboard a real practice manager would use day to day. Built as a reusable, white-label template with realistic dummy data throughout.
 
-**Tagline:** _Modern Care, Powered by AI_
+## ✨ Modules
 
-## ✨ Features
-
-- **Landing page** — hero, services (General Practice, Preventive Care, Chronic Disease Management, Mental Wellness, Lab Work, Telehealth), stats, "how it works", and CTA.
-- **Clara, the AI Health Assistant** — a floating chat widget on every page, streaming from Claude via the Vercel AI SDK. Clara explains symptoms in plain language, helps patients decide whether to book, and always reminds them she provides information, not medical advice.
-- **Book Appointment** — a full patient intake form (name, DOB, insurance, reason, preferred doctor, specialty, date/time, in-person vs. telehealth) with a confirmation screen.
-- **Patient Portal** — upcoming appointments, recent lab results, vitals, current medications, and a health summary (demo data).
-- **Settings / Template panel** (`/settings`) — change the clinic name, tagline, primary color, doctors, specialties, hours, phone, and address. Saved to `localStorage` and applied live across the site.
+- **Dashboard** — KPI cards (patients seen today, appointments this week, outstanding invoices, new patients, monthly revenue), an appointments-by-day bar chart, a 12-month revenue trend, and today's schedule.
+- **Patients** — searchable/filterable CRM table (ID, name, DOB, phone, insurance, last visit, next appointment, balance) with a rich patient detail page: demographics, visit history, diagnoses (ICD-10), prescriptions, documents, and billing history.
+- **Appointments** — calendar with day / week / month views plus a list view. Each appointment shows patient, provider, type, room, time, and status.
+- **Billing & Claims** — invoices table with CPT-coded services, insurance claim status (Submitted / Approved / Denied / Pending), patient balance, and a revenue-summary sidebar.
+- **Doctors & Staff** — staff roster with role (MD / NP / RN / Admin), specialty, monthly patient volume, schedule, and duty status.
+- **Records** — searchable medical-document list (visit notes, lab results, imaging, referrals) — demo data, no real PHI.
+- **AI Assistant** — an integrated "ClearHealth AI Agent" with a convincing example conversation. Locked by default; add an Anthropic API key in Settings to flip it to an "Active" state.
+- **Settings** — white-label the whole app: clinic name, color theme, providers, specialties, accepted insurance, and AI integration. Saved to `localStorage`.
 
 ## 🛠 Tech Stack
 
 - [Next.js 14](https://nextjs.org/) (App Router) + TypeScript
 - [Tailwind CSS](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/)-style components
-- [Vercel AI SDK](https://sdk.vercel.ai/) (`ai`) + [`@ai-sdk/anthropic`](https://sdk.vercel.ai/providers/ai-sdk-providers/anthropic)
-- Claude `claude-sonnet-4-6`
+- Lightweight, dependency-free SVG/CSS charts
+- No AI SDK / no backend — all data is local and realistic
 
 ## 🚀 Getting started
 
 ```bash
 npm install
-cp .env.example .env.local   # then add your key
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## 🔑 Environment variables
+## 🔌 AI Assistant (optional, visual demo)
 
-| Variable            | Description                                   |
-| ------------------- | --------------------------------------------- |
-| `ANTHROPIC_API_KEY` | Anthropic API key used by `/api/chat` (Clara) |
-
-The chat UI degrades gracefully with a helpful message if the key is missing.
+The AI Assistant page ships with a hardcoded example conversation and is **locked** by default. In **Settings → AI Integration** you can paste an Anthropic API key, choose a model, and toggle "Enable AI Assistant" — this flips the status badge to **Active** and unlocks the chat input. The key is stored only in your browser's `localStorage`; it is never sent anywhere, and no real API calls are made in this demo.
 
 ## ⚕️ Disclaimer
 
-This is a demonstration website. It is not a real medical provider, and the AI
-assistant provides general information only — not medical advice. Always consult
-a qualified clinician for diagnosis and treatment.
+This is a demonstration template. All patients, providers, diagnoses, invoices, and records are fictional. It contains no real protected health information (PHI).

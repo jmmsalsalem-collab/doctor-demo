@@ -17,6 +17,11 @@ export type ClinicConfig = {
   email: string;
   doctors: Doctor[];
   specialties: string[];
+  insuranceProviders: string[];
+  // AI integration (visual/demo only — never used to make real API calls)
+  aiApiKey: string;
+  aiModel: string;
+  aiEnabled: boolean;
 };
 
 export const DEFAULT_CONFIG: ClinicConfig = {
@@ -28,20 +33,35 @@ export const DEFAULT_CONFIG: ClinicConfig = {
   hours: "Mon–Fri 8:00am–6:00pm · Sat 9:00am–1:00pm · Sun Closed",
   email: "care@clearhealthclinic.com",
   doctors: [
-    { name: "Dr. Amara Okafor", specialty: "General Practice" },
-    { name: "Dr. Daniel Reyes", specialty: "Preventive Care" },
-    { name: "Dr. Sofia Linden", specialty: "Chronic Disease Management" },
-    { name: "Dr. Marcus Hale", specialty: "Mental Wellness" },
-    { name: "Dr. Priya Nair", specialty: "Telehealth" },
+    { name: "Dr. Amara Okafor", specialty: "Internal Medicine" },
+    { name: "Dr. Daniel Reyes", specialty: "Family Medicine" },
+    { name: "Dr. Sofia Linden", specialty: "Endocrinology" },
+    { name: "Dr. Marcus Hale", specialty: "Psychiatry" },
+    { name: "Dr. Priya Nair", specialty: "Family Medicine · Telehealth" },
+    { name: "Janet Wu, NP", specialty: "Primary Care" },
   ],
   specialties: [
-    "General Practice",
+    "Internal Medicine",
+    "Family Medicine",
+    "Endocrinology",
+    "Psychiatry",
     "Preventive Care",
-    "Chronic Disease Management",
-    "Mental Wellness",
-    "Lab Work",
     "Telehealth",
   ],
+  insuranceProviders: [
+    "Blue Shield of California",
+    "Aetna",
+    "UnitedHealthcare",
+    "Cigna",
+    "Kaiser Permanente",
+    "Anthem Blue Cross",
+    "Medicare",
+    "Humana",
+    "Self-pay",
+  ],
+  aiApiKey: "",
+  aiModel: "claude-sonnet-4-6",
+  aiEnabled: false,
 };
 
 const STORAGE_KEY = "clearhealth.config.v1";
