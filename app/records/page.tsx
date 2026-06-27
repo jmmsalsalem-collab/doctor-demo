@@ -22,9 +22,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { ALL_RECORDS, formatDate } from "@/lib/data";
+import { useLanguage } from "@/lib/i18n";
+import { ALL_RECORDS, formatDate, type DocType } from "@/lib/data";
 
-const TYPES = ["Visit Note", "Lab Result", "Imaging", "Referral", "Consent"];
+const TYPES: DocType[] = ["Visit Note", "Lab Result", "Imaging", "Referral", "Consent"];
 
 const TYPE_ICON: Record<string, React.ElementType> = {
   "Visit Note": FileText,
@@ -43,6 +44,7 @@ const TYPE_COLOR: Record<string, string> = {
 };
 
 export default function RecordsPage() {
+  const { t, loc, lang } = useLanguage();
   const [query, setQuery] = useState("");
   const [type, setType] = useState("all");
 
@@ -51,23 +53,24 @@ export default function RecordsPage() {
     return ALL_RECORDS.filter((r) => {
       const matchesQuery =
         !q ||
-        r.title.toLowerCase().includes(q) ||
-        r.patient.toLowerCase().includes(q) ||
+        r.title.en.toLowerCase().includes(q) ||
+        r.title.ar.includes(query.trim()) ||
+        r.patient.en.toLowerCase().includes(q) ||
+        r.patient.ar.includes(query.trim()) ||
         r.id.toLowerCase().includes(q);
       const matchesType = type === "all" || r.type === type;
       return matchesQuery && matchesType;
     });
-  }, [query, type]);
+  }, [query, type, lang]);
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          Medical Records
+          {t("records", "title")}
         </h1>
         <p className="text-sm text-muted-foreground">
-          {ALL_RECORDS.length} documents · visit notes, labs, imaging & referrals
-          (demo data — no real PHI)
+          {ALL_RECORDS.length} {t("records", "subtitle")}
         </p>
       </div>
 
@@ -75,23 +78,23 @@ export default function RecordsPage() {
         <CardContent className="p-4">
           <div className="flex flex-col gap-3 sm:flex-row">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
-                placeholder="Search documents or patients…"
-                className="pl-9"
+                placeholder={t("records", "search")}
+                className="ps-9"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
               />
             </div>
             <Select value={type} onValueChange={setType}>
               <SelectTrigger className="sm:w-48">
-                <SelectValue placeholder="Document type" />
+                <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All types</SelectItem>
-                {TYPES.map((t) => (
-                  <SelectItem key={t} value={t}>
-                    {t}
+                <SelectItem value="all">{t("records", "allTypes")}</SelectItem>
+                {TYPES.map((tp) => (
+                  <SelectItem key={tp} value={tp}>
+                    {t("docType", tp)}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -110,34 +113,34 @@ export default function RecordsPage() {
                   <span
                     className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg ${TYPE_COLOR[r.type]}`}
                   >
-                    <Icon className="h-5 w-5" />
+                    <Icon className="h-5 w-5" strokeWidth={1.75} />
                   </span>
                   <div className="min-w-0">
                     <p className="truncate font-medium text-foreground">
-                      {r.title}
+                      {loc(r.title)}
                     </p>
                     <p className="truncate text-xs text-muted-foreground">
-                      {r.id} ·{" "}
+                      <span className="font-mono">{r.id}</span> ·{" "}
                       <Link
                         href={`/patients/${r.patientId}`}
-                        className="hover:text-primary"
+                        className="hover:text-accent"
                       >
-                        {r.patient}
+                        {loc(r.patient)}
                       </Link>{" "}
-                      · {r.provider}
+                      · {loc(r.provider)}
                     </p>
                   </div>
                 </div>
                 <div className="flex shrink-0 items-center gap-4">
-                  <div className="hidden text-right sm:block">
+                  <div className="hidden text-end sm:block">
                     <p className="text-xs font-medium text-muted-foreground">
-                      {r.type}
+                      {t("docType", r.type)}
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      {formatDate(r.date)}
+                      {formatDate(r.date, lang)}
                     </p>
                   </div>
-                  <Button variant="ghost" size="icon" aria-label="Download">
+                  <Button variant="ghost" size="icon" aria-label={t("common", "download")}>
                     <Download className="h-4 w-4" />
                   </Button>
                 </div>
@@ -148,7 +151,7 @@ export default function RecordsPage() {
         {filtered.length === 0 && (
           <Card>
             <CardContent className="py-10 text-center text-sm text-muted-foreground">
-              No records match your search.
+              {t("common", "noMatch")}
             </CardContent>
           </Card>
         )}

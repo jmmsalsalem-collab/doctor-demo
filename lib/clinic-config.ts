@@ -26,37 +26,36 @@ export type ClinicConfig = {
 
 export const DEFAULT_CONFIG: ClinicConfig = {
   clinicName: "ClearHealth Clinic",
-  tagline: "Modern Care, Powered by AI",
-  primaryColor: "#1b3b5f",
-  phone: "(415) 555-0142",
-  address: "248 Wellness Avenue, Suite 100, San Francisco, CA 94107",
-  hours: "Mon–Fri 8:00am–6:00pm · Sat 9:00am–1:00pm · Sun Closed",
-  email: "care@clearhealthclinic.com",
+  tagline: "Premium Care, Kuwait City",
+  primaryColor: "#0A1628",
+  phone: "+965 2225 0142",
+  address: "Sharq, Block 5, Kuwait City, Kuwait",
+  hours: "Sun–Thu 8:00am–8:00pm · Sat 9:00am–2:00pm",
+  email: "care@clearhealth.kw",
   doctors: [
-    { name: "Dr. Amara Okafor", specialty: "Internal Medicine" },
-    { name: "Dr. Daniel Reyes", specialty: "Family Medicine" },
-    { name: "Dr. Sofia Linden", specialty: "Endocrinology" },
-    { name: "Dr. Marcus Hale", specialty: "Psychiatry" },
-    { name: "Dr. Priya Nair", specialty: "Family Medicine · Telehealth" },
-    { name: "Janet Wu, NP", specialty: "Primary Care" },
+    { name: "Dr. Khaled Al-Hashem", specialty: "Internal Medicine" },
+    { name: "Dr. Fatima Al-Sabah", specialty: "Family Medicine" },
+    { name: "Dr. Yousef Al-Otaibi", specialty: "Endocrinology" },
+    { name: "Dr. Mona Al-Rashid", specialty: "Psychiatry" },
+    { name: "Dr. Ahmad Al-Failakawi", specialty: "Family Medicine · Telehealth" },
+    { name: "Layla Al-Mutairi, NP", specialty: "Primary Care" },
   ],
   specialties: [
     "Internal Medicine",
     "Family Medicine",
     "Endocrinology",
     "Psychiatry",
-    "Preventive Care",
+    "Pediatrics",
     "Telehealth",
   ],
   insuranceProviders: [
-    "Blue Shield of California",
-    "Aetna",
-    "UnitedHealthcare",
-    "Cigna",
-    "Kaiser Permanente",
-    "Anthem Blue Cross",
-    "Medicare",
-    "Humana",
+    "Gulf Insurance Group",
+    "Al-Ahleia Insurance",
+    "Warba Insurance",
+    "Bupa Arabia",
+    "AXA Gulf",
+    "MetLife Gulf",
+    "Kuwait Insurance Co.",
     "Self-pay",
   ],
   aiApiKey: "",
@@ -64,7 +63,7 @@ export const DEFAULT_CONFIG: ClinicConfig = {
   aiEnabled: false,
 };
 
-const STORAGE_KEY = "clearhealth.config.v1";
+const STORAGE_KEY = "clearhealth.config.v2";
 
 export function loadConfig(): ClinicConfig {
   if (typeof window === "undefined") return DEFAULT_CONFIG;

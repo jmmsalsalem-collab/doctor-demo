@@ -1,6 +1,10 @@
 # ClearHealth Clinic — Practice Management CRM (Demo)
 
-A polished, fully responsive **practice-management CRM** demo for a medical clinic / doctor's office — the kind of dashboard a real practice manager would use day to day. Built as a reusable, white-label template with realistic dummy data throughout.
+A polished, fully responsive, **bilingual (English / Arabic)** practice-management CRM demo for a premium medical clinic in **Kuwait City** — the kind of dashboard a real practice manager would use day to day. Built as a reusable, white-label template with realistic dummy data throughout.
+
+- **Bilingual + RTL** — toggle EN / عربي in the top bar. Arabic switches the whole UI to a right-to-left layout (`dir="rtl"`) with the Cairo font; preference is saved to `localStorage`.
+- **Kuwaiti Dinar (KWD)** — all amounts in KD with realistic Gulf pricing (consultations 15–50 KD, monthly revenue ~8–18k KD).
+- **Premium clinical design** — white-dominant, navy `#0A1628` sidebar, teal `#0D9488` accent, flat cards with accent left-borders, minimal Recharts, and monospace IDs.
 
 ## ✨ Modules
 

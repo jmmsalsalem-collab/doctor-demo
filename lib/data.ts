@@ -1,28 +1,32 @@
-// Centralized realistic dummy data for the ClearHealth practice-management CRM.
-// No real PHI — all names, codes, and figures are fictional but realistic.
+// Centralized bilingual (EN/AR) dummy data for the ClearHealth practice CRM.
+// No real PHI — names, codes, and figures are fictional but realistic for a
+// private hospital in Kuwait City. Currency is Kuwaiti Dinar (KWD).
+
+export type Localized = { en: string; ar: string };
 
 export type ApptStatus = "Confirmed" | "Checked In" | "No Show" | "Completed";
 export type ApptType = "New Patient" | "Follow-up" | "Annual" | "Urgent";
 export type ClaimStatus = "Submitted" | "Approved" | "Denied" | "Pending";
+export type DocType = "Visit Note" | "Lab Result" | "Imaging" | "Referral" | "Consent";
 
-export type Diagnosis = { code: string; label: string; date: string };
+export type Diagnosis = { code: string; label: Localized; date: string };
 export type Prescription = {
   name: string;
   dose: string;
-  frequency: string;
+  frequency: Localized;
   refills: number;
 };
 export type Visit = {
   date: string;
   type: ApptType;
-  provider: string;
-  reason: string;
-  notes: string;
+  provider: Localized;
+  reason: Localized;
+  notes: Localized;
 };
 export type PatientDocument = {
   id: string;
-  title: string;
-  type: "Visit Note" | "Lab Result" | "Imaging" | "Referral" | "Consent";
+  title: Localized;
+  type: DocType;
   date: string;
 };
 export type BillingLine = {
@@ -34,22 +38,22 @@ export type BillingLine = {
 
 export type Patient = {
   id: string;
-  firstName: string;
-  lastName: string;
+  name: Localized;
+  initials: string;
   dob: string;
   age: number;
-  gender: string;
+  gender: Localized;
   phone: string;
   email: string;
-  address: string;
+  address: Localized;
   insurance: string;
   memberId: string;
-  primaryProvider: string;
+  primaryProvider: Localized;
   lastVisit: string;
   nextAppointment: string | null;
   balance: number;
   status: "Active" | "Inactive";
-  allergies: string[];
+  allergies: Localized[];
   diagnoses: Diagnosis[];
   prescriptions: Prescription[];
   visits: Visit[];
@@ -57,794 +61,771 @@ export type Patient = {
   billing: BillingLine[];
 };
 
+export const CURRENCY: Localized = { en: "KD", ar: "د.ك" };
+
 export const INSURANCE_PROVIDERS = [
-  "Blue Shield of California",
-  "Aetna",
-  "UnitedHealthcare",
-  "Cigna",
-  "Kaiser Permanente",
-  "Anthem Blue Cross",
-  "Medicare",
-  "Humana",
+  "Gulf Insurance Group",
+  "Al-Ahleia Insurance",
+  "Warba Insurance",
+  "Bupa Arabia",
+  "AXA Gulf",
+  "MetLife Gulf",
+  "Kuwait Insurance Co.",
   "Self-pay",
 ];
 
 export type StaffMember = {
   id: string;
-  name: string;
+  name: Localized;
+  initials: string;
   role: "MD" | "NP" | "RN" | "Admin";
-  specialty: string;
+  specialty: Localized;
   email: string;
   patientsThisMonth: number;
-  schedule: string;
+  schedule: Localized;
   status: "On duty" | "Off today" | "On leave";
+};
+
+const WEEKDAYS: Localized = {
+  en: "Mon–Fri",
+  ar: "الأحد–الخميس",
 };
 
 export const STAFF: StaffMember[] = [
   {
     id: "DR-01",
-    name: "Dr. Amara Okafor",
+    name: { en: "Dr. Khaled Al-Hashem", ar: "د. خالد الهاشم" },
+    initials: "KH",
     role: "MD",
-    specialty: "Internal Medicine",
-    email: "a.okafor@clearhealth.example",
+    specialty: { en: "Internal Medicine", ar: "الباطنية" },
+    email: "k.alhashem@clearhealth.kw",
     patientsThisMonth: 142,
-    schedule: "Mon–Fri · 8:00a–4:00p",
+    schedule: { en: "Sun–Thu · 8:00a–4:00p", ar: "الأحد–الخميس · ٨ص–٤م" },
     status: "On duty",
   },
   {
     id: "DR-02",
-    name: "Dr. Daniel Reyes",
+    name: { en: "Dr. Fatima Al-Sabah", ar: "د. فاطمة الصباح" },
+    initials: "FS",
     role: "MD",
-    specialty: "Family Medicine",
-    email: "d.reyes@clearhealth.example",
+    specialty: { en: "Family Medicine", ar: "طب الأسرة" },
+    email: "f.alsabah@clearhealth.kw",
     patientsThisMonth: 128,
-    schedule: "Mon–Thu · 9:00a–5:00p",
+    schedule: { en: "Sun–Wed · 9:00a–5:00p", ar: "الأحد–الأربعاء · ٩ص–٥م" },
     status: "On duty",
   },
   {
     id: "DR-03",
-    name: "Dr. Sofia Linden",
+    name: { en: "Dr. Yousef Al-Otaibi", ar: "د. يوسف العتيبي" },
+    initials: "YO",
     role: "MD",
-    specialty: "Endocrinology",
-    email: "s.linden@clearhealth.example",
+    specialty: { en: "Endocrinology", ar: "الغدد الصماء" },
+    email: "y.alotaibi@clearhealth.kw",
     patientsThisMonth: 96,
-    schedule: "Tue–Fri · 8:30a–4:30p",
+    schedule: { en: "Mon–Thu · 8:30a–4:30p", ar: "الإثنين–الخميس · ٨:٣٠ص–٤:٣٠م" },
     status: "On duty",
   },
   {
     id: "DR-04",
-    name: "Dr. Marcus Hale",
+    name: { en: "Dr. Mona Al-Rashid", ar: "د. منى الرشيد" },
+    initials: "MR",
     role: "MD",
-    specialty: "Psychiatry",
-    email: "m.hale@clearhealth.example",
+    specialty: { en: "Psychiatry", ar: "الطب النفسي" },
+    email: "m.alrashid@clearhealth.kw",
     patientsThisMonth: 74,
-    schedule: "Mon/Wed/Fri · 10:00a–6:00p",
+    schedule: { en: "Sun/Tue/Thu · 10:00a–6:00p", ar: "الأحد/الثلاثاء/الخميس · ١٠ص–٦م" },
     status: "Off today",
   },
   {
     id: "DR-05",
-    name: "Dr. Priya Nair",
+    name: { en: "Dr. Ahmad Al-Failakawi", ar: "د. أحمد الفيلكاوي" },
+    initials: "AF",
     role: "MD",
-    specialty: "Family Medicine · Telehealth",
-    email: "p.nair@clearhealth.example",
+    specialty: { en: "Family Medicine · Telehealth", ar: "طب الأسرة · عن بُعد" },
+    email: "a.alfailakawi@clearhealth.kw",
     patientsThisMonth: 110,
-    schedule: "Mon–Fri · 7:00a–3:00p",
+    schedule: { en: "Sun–Thu · 7:00a–3:00p", ar: "الأحد–الخميس · ٧ص–٣م" },
     status: "On duty",
   },
   {
     id: "NP-01",
-    name: "Janet Wu",
+    name: { en: "Layla Al-Mutairi, NP", ar: "ليلى المطيري، ممارس تمريض" },
+    initials: "LM",
     role: "NP",
-    specialty: "Primary Care",
-    email: "j.wu@clearhealth.example",
+    specialty: { en: "Primary Care", ar: "الرعاية الأولية" },
+    email: "l.almutairi@clearhealth.kw",
     patientsThisMonth: 118,
-    schedule: "Mon–Fri · 8:00a–4:00p",
+    schedule: WEEKDAYS,
     status: "On duty",
   },
   {
     id: "RN-01",
-    name: "Robert Sloane",
+    name: { en: "Sara Abdullah, RN", ar: "سارة عبدالله، ممرضة" },
+    initials: "SA",
     role: "RN",
-    specialty: "Triage & Vaccinations",
-    email: "r.sloane@clearhealth.example",
+    specialty: { en: "Triage & Vaccinations", ar: "الفرز والتطعيمات" },
+    email: "s.abdullah@clearhealth.kw",
     patientsThisMonth: 203,
-    schedule: "Mon–Fri · 7:30a–3:30p",
+    schedule: { en: "Sun–Thu · 7:30a–3:30p", ar: "الأحد–الخميس · ٧:٣٠ص–٣:٣٠م" },
     status: "On duty",
   },
   {
     id: "AD-01",
-    name: "Lisa Carmichael",
+    name: { en: "Noura Al-Enezi", ar: "نورة العنزي" },
+    initials: "NE",
     role: "Admin",
-    specialty: "Front Desk & Billing",
-    email: "l.carmichael@clearhealth.example",
+    specialty: { en: "Front Desk & Billing", ar: "الاستقبال والفوترة" },
+    email: "n.alenezi@clearhealth.kw",
     patientsThisMonth: 0,
-    schedule: "Mon–Fri · 8:00a–5:00p",
+    schedule: { en: "Sun–Thu · 8:00a–5:00p", ar: "الأحد–الخميس · ٨ص–٥م" },
     status: "On duty",
   },
 ];
 
-export const PROVIDERS = STAFF.filter(
-  (s) => s.role === "MD" || s.role === "NP"
-).map((s) => s.name);
+// Helper builders to keep patient records compact.
+const G_M: Localized = { en: "Male", ar: "ذكر" };
+const G_F: Localized = { en: "Female", ar: "أنثى" };
+const NONE: Localized = { en: "None known", ar: "لا يوجد" };
 
 export const PATIENTS: Patient[] = [
   {
     id: "PT-1042",
-    firstName: "Marcus",
-    lastName: "Thompson",
+    name: { en: "Yousef Al-Hamad", ar: "يوسف الحمد" },
+    initials: "YH",
     dob: "1968-03-14",
     age: 58,
-    gender: "Male",
-    phone: "(415) 555-0118",
-    email: "marcus.thompson@example.com",
-    address: "1842 Cole St, San Francisco, CA 94117",
-    insurance: "Blue Shield of California",
-    memberId: "BSC-884201773",
-    primaryProvider: "Dr. Amara Okafor",
+    gender: G_M,
+    phone: "+965 9912 4418",
+    email: "y.alhamad@example.kw",
+    address: { en: "Block 4, Salmiya, Kuwait", ar: "قطعة ٤، السالمية، الكويت" },
+    insurance: "Gulf Insurance Group",
+    memberId: "GIG-884201773",
+    primaryProvider: { en: "Dr. Khaled Al-Hashem", ar: "د. خالد الهاشم" },
     lastVisit: "2026-06-12",
     nextAppointment: "2026-07-08",
-    balance: 145.0,
+    balance: 18.0,
     status: "Active",
-    allergies: ["Penicillin"],
+    allergies: [{ en: "Penicillin", ar: "البنسلين" }],
     diagnoses: [
-      { code: "I10", label: "Essential hypertension", date: "2022-01-19" },
-      { code: "E78.5", label: "Hyperlipidemia", date: "2023-04-02" },
+      { code: "I10", label: { en: "Essential hypertension", ar: "ارتفاع ضغط الدم الأساسي" }, date: "2022-01-19" },
+      { code: "E78.5", label: { en: "Hyperlipidemia", ar: "ارتفاع دهون الدم" }, date: "2023-04-02" },
     ],
     prescriptions: [
-      { name: "Lisinopril", dose: "10 mg", frequency: "Once daily", refills: 2 },
-      {
-        name: "Atorvastatin",
-        dose: "20 mg",
-        frequency: "Once daily at bedtime",
-        refills: 3,
-      },
+      { name: "Lisinopril", dose: "10 mg", frequency: { en: "Once daily", ar: "مرة يومياً" }, refills: 2 },
+      { name: "Atorvastatin", dose: "20 mg", frequency: { en: "Once daily at bedtime", ar: "مرة يومياً عند النوم" }, refills: 3 },
     ],
     visits: [
       {
         date: "2026-06-12",
         type: "Follow-up",
-        provider: "Dr. Amara Okafor",
-        reason: "Blood pressure check",
-        notes: "BP 128/82. Continue current regimen. Recheck lipids in July.",
-      },
-      {
-        date: "2026-02-03",
-        type: "Annual",
-        provider: "Dr. Amara Okafor",
-        reason: "Annual physical",
-        notes: "Stable. Ordered lipid panel and A1C.",
+        provider: { en: "Dr. Khaled Al-Hashem", ar: "د. خالد الهاشم" },
+        reason: { en: "Blood pressure check", ar: "متابعة ضغط الدم" },
+        notes: { en: "BP 128/82. Continue current regimen. Recheck lipids in July.", ar: "الضغط ١٢٨/٨٢. الاستمرار على العلاج الحالي. إعادة فحص الدهون في يوليو." },
       },
     ],
     documents: [
-      { id: "DOC-5501", title: "Visit Note — 06/12/2026", type: "Visit Note", date: "2026-06-12" },
-      { id: "DOC-5480", title: "Lipid Panel", type: "Lab Result", date: "2026-06-12" },
+      { id: "DOC-5501", title: { en: "Visit Note — 12/06/2026", ar: "تقرير زيارة — ١٢/٠٦/٢٠٢٦" }, type: "Visit Note", date: "2026-06-12" },
+      { id: "DOC-5480", title: { en: "Lipid Panel", ar: "تحليل الدهون" }, type: "Lab Result", date: "2026-06-12" },
     ],
-    billing: [
-      { invoice: "INV-20418", date: "2026-06-12", amount: 145.0, status: "Pending" },
-      { invoice: "INV-20102", date: "2026-02-03", amount: 0.0, status: "Approved" },
-    ],
+    billing: [{ invoice: "INV-20418", date: "2026-06-12", amount: 18.0, status: "Pending" }],
   },
   {
     id: "PT-1043",
-    firstName: "Elena",
-    lastName: "Vasquez",
+    name: { en: "Mariam Al-Kandari", ar: "مريم الكندري" },
+    initials: "MK",
     dob: "1991-09-22",
     age: 34,
-    gender: "Female",
-    phone: "(415) 555-0147",
-    email: "elena.vasquez@example.com",
-    address: "77 Dolores St, San Francisco, CA 94103",
-    insurance: "Aetna",
-    memberId: "AET-1190442",
-    primaryProvider: "Janet Wu",
+    gender: G_F,
+    phone: "+965 6650 7791",
+    email: "m.alkandari@example.kw",
+    address: { en: "Block 2, Jabriya, Kuwait", ar: "قطعة ٢، الجابرية، الكويت" },
+    insurance: "Bupa Arabia",
+    memberId: "BUP-1190442",
+    primaryProvider: { en: "Layla Al-Mutairi, NP", ar: "ليلى المطيري، ممارس تمريض" },
     lastVisit: "2026-06-20",
     nextAppointment: "2026-06-29",
     balance: 0.0,
     status: "Active",
-    allergies: ["Sulfa drugs"],
+    allergies: [{ en: "Sulfa drugs", ar: "أدوية السلفا" }],
     diagnoses: [
-      { code: "F41.1", label: "Generalized anxiety disorder", date: "2025-11-10" },
+      { code: "F41.1", label: { en: "Generalized anxiety disorder", ar: "اضطراب القلق العام" }, date: "2025-11-10" },
     ],
     prescriptions: [
-      { name: "Sertraline", dose: "50 mg", frequency: "Once daily", refills: 1 },
+      { name: "Sertraline", dose: "50 mg", frequency: { en: "Once daily", ar: "مرة يومياً" }, refills: 1 },
     ],
     visits: [
       {
         date: "2026-06-20",
         type: "Follow-up",
-        provider: "Janet Wu",
-        reason: "Medication management",
-        notes: "Tolerating sertraline well. Symptoms improved. Continue.",
+        provider: { en: "Layla Al-Mutairi, NP", ar: "ليلى المطيري، ممارس تمريض" },
+        reason: { en: "Medication management", ar: "متابعة الأدوية" },
+        notes: { en: "Tolerating sertraline well. Symptoms improved. Continue.", ar: "تتحمل السيرترالين جيداً. تحسنت الأعراض. الاستمرار." },
       },
     ],
     documents: [
-      { id: "DOC-5602", title: "Visit Note — 06/20/2026", type: "Visit Note", date: "2026-06-20" },
+      { id: "DOC-5602", title: { en: "Visit Note — 20/06/2026", ar: "تقرير زيارة — ٢٠/٠٦/٢٠٢٦" }, type: "Visit Note", date: "2026-06-20" },
     ],
-    billing: [
-      { invoice: "INV-20455", date: "2026-06-20", amount: 0.0, status: "Approved" },
-    ],
+    billing: [{ invoice: "INV-20455", date: "2026-06-20", amount: 0.0, status: "Approved" }],
   },
   {
     id: "PT-1044",
-    firstName: "James",
-    lastName: "O'Brien",
+    name: { en: "Abdullah Al-Sabah", ar: "عبدالله الصباح" },
+    initials: "AS",
     dob: "1955-12-01",
     age: 70,
-    gender: "Male",
-    phone: "(415) 555-0162",
-    email: "james.obrien@example.com",
-    address: "2390 Geary Blvd, San Francisco, CA 94115",
-    insurance: "Medicare",
-    memberId: "MCR-7G41-XK2",
-    primaryProvider: "Dr. Sofia Linden",
+    gender: G_M,
+    phone: "+965 9988 0162",
+    email: "a.alsabah@example.kw",
+    address: { en: "Block 1, Mishref, Kuwait", ar: "قطعة ١، مشرف، الكويت" },
+    insurance: "Al-Ahleia Insurance",
+    memberId: "AHL-7G41-XK2",
+    primaryProvider: { en: "Dr. Yousef Al-Otaibi", ar: "د. يوسف العتيبي" },
     lastVisit: "2026-06-24",
     nextAppointment: "2026-06-27",
-    balance: 320.5,
+    balance: 35.0,
     status: "Active",
-    allergies: ["None known"],
+    allergies: [NONE],
     diagnoses: [
-      {
-        code: "E11.9",
-        label: "Type 2 diabetes mellitus",
-        date: "2019-06-15",
-      },
-      { code: "I10", label: "Essential hypertension", date: "2018-03-22" },
+      { code: "E11.9", label: { en: "Type 2 diabetes mellitus", ar: "السكري من النوع الثاني" }, date: "2019-06-15" },
+      { code: "I10", label: { en: "Essential hypertension", ar: "ارتفاع ضغط الدم الأساسي" }, date: "2018-03-22" },
     ],
     prescriptions: [
-      { name: "Metformin", dose: "1000 mg", frequency: "Twice daily", refills: 5 },
-      { name: "Amlodipine", dose: "5 mg", frequency: "Once daily", refills: 3 },
+      { name: "Metformin", dose: "1000 mg", frequency: { en: "Twice daily", ar: "مرتين يومياً" }, refills: 5 },
+      { name: "Amlodipine", dose: "5 mg", frequency: { en: "Once daily", ar: "مرة يومياً" }, refills: 3 },
     ],
     visits: [
       {
         date: "2026-06-24",
         type: "Follow-up",
-        provider: "Dr. Sofia Linden",
-        reason: "Diabetes management",
-        notes: "A1C 7.1, improved. Reinforced diet. Continue metformin.",
+        provider: { en: "Dr. Yousef Al-Otaibi", ar: "د. يوسف العتيبي" },
+        reason: { en: "Diabetes management", ar: "متابعة السكري" },
+        notes: { en: "A1C 7.1, improved. Reinforced diet. Continue metformin.", ar: "السكر التراكمي ٧.١، تحسن. تعزيز الحمية. الاستمرار على الميتفورمين." },
       },
     ],
     documents: [
-      { id: "DOC-5710", title: "Hemoglobin A1C", type: "Lab Result", date: "2026-06-24" },
-      { id: "DOC-5711", title: "Visit Note — 06/24/2026", type: "Visit Note", date: "2026-06-24" },
+      { id: "DOC-5710", title: { en: "Hemoglobin A1C", ar: "السكر التراكمي" }, type: "Lab Result", date: "2026-06-24" },
+      { id: "DOC-5711", title: { en: "Visit Note — 24/06/2026", ar: "تقرير زيارة — ٢٤/٠٦/٢٠٢٦" }, type: "Visit Note", date: "2026-06-24" },
     ],
-    billing: [
-      { invoice: "INV-20488", date: "2026-06-24", amount: 320.5, status: "Denied" },
-    ],
+    billing: [{ invoice: "INV-20488", date: "2026-06-24", amount: 35.0, status: "Denied" }],
   },
   {
     id: "PT-1045",
-    firstName: "Aisha",
-    lastName: "Rahman",
+    name: { en: "Nora Al-Ajmi", ar: "نورة العجمي" },
+    initials: "NA",
     dob: "1987-07-30",
     age: 38,
-    gender: "Female",
-    phone: "(415) 555-0173",
-    email: "aisha.rahman@example.com",
-    address: "915 Valencia St, San Francisco, CA 94110",
-    insurance: "UnitedHealthcare",
-    memberId: "UHC-552014889",
-    primaryProvider: "Dr. Daniel Reyes",
+    gender: G_F,
+    phone: "+965 5573 0173",
+    email: "n.alajmi@example.kw",
+    address: { en: "Block 6, Hawalli, Kuwait", ar: "قطعة ٦، حولي، الكويت" },
+    insurance: "AXA Gulf",
+    memberId: "AXA-552014889",
+    primaryProvider: { en: "Dr. Fatima Al-Sabah", ar: "د. فاطمة الصباح" },
     lastVisit: "2026-05-29",
     nextAppointment: "2026-06-30",
-    balance: 75.0,
+    balance: 12.0,
     status: "Active",
-    allergies: ["Latex"],
+    allergies: [{ en: "Latex", ar: "اللاتكس" }],
     diagnoses: [
-      { code: "J45.909", label: "Unspecified asthma", date: "2010-09-04" },
+      { code: "J45.909", label: { en: "Unspecified asthma", ar: "ربو غير محدد" }, date: "2010-09-04" },
     ],
     prescriptions: [
-      { name: "Albuterol HFA", dose: "90 mcg", frequency: "As needed", refills: 2 },
-      { name: "Fluticasone", dose: "110 mcg", frequency: "Twice daily", refills: 2 },
+      { name: "Albuterol HFA", dose: "90 mcg", frequency: { en: "As needed", ar: "عند اللزوم" }, refills: 2 },
+      { name: "Fluticasone", dose: "110 mcg", frequency: { en: "Twice daily", ar: "مرتين يومياً" }, refills: 2 },
     ],
     visits: [
       {
         date: "2026-05-29",
         type: "Follow-up",
-        provider: "Dr. Daniel Reyes",
-        reason: "Asthma review",
-        notes: "Well controlled. Spirometry normal. Refilled inhalers.",
+        provider: { en: "Dr. Fatima Al-Sabah", ar: "د. فاطمة الصباح" },
+        reason: { en: "Asthma review", ar: "مراجعة الربو" },
+        notes: { en: "Well controlled. Spirometry normal. Refilled inhalers.", ar: "مسيطر عليه جيداً. وظائف التنفس طبيعية. تجديد البخاخات." },
       },
     ],
     documents: [
-      { id: "DOC-5421", title: "Spirometry Report", type: "Imaging", date: "2026-05-29" },
+      { id: "DOC-5421", title: { en: "Spirometry Report", ar: "تقرير وظائف التنفس" }, type: "Imaging", date: "2026-05-29" },
     ],
-    billing: [
-      { invoice: "INV-20377", date: "2026-05-29", amount: 75.0, status: "Submitted" },
-    ],
+    billing: [{ invoice: "INV-20377", date: "2026-05-29", amount: 12.0, status: "Submitted" }],
   },
   {
     id: "PT-1046",
-    firstName: "Robert",
-    lastName: "Chen",
+    name: { en: "Khaled Al-Dosari", ar: "خالد الدوسري" },
+    initials: "KD",
     dob: "1973-02-18",
     age: 53,
-    gender: "Male",
-    phone: "(415) 555-0190",
-    email: "robert.chen@example.com",
-    address: "488 Hayes St, San Francisco, CA 94102",
-    insurance: "Cigna",
-    memberId: "CIG-3398472",
-    primaryProvider: "Dr. Amara Okafor",
+    gender: G_M,
+    phone: "+965 9901 0190",
+    email: "k.aldosari@example.kw",
+    address: { en: "Block 3, Bayan, Kuwait", ar: "قطعة ٣، بيان، الكويت" },
+    insurance: "Warba Insurance",
+    memberId: "WRB-3398472",
+    primaryProvider: { en: "Dr. Khaled Al-Hashem", ar: "د. خالد الهاشم" },
     lastVisit: "2025-12-15",
     nextAppointment: null,
     balance: 0.0,
     status: "Active",
-    allergies: ["None known"],
+    allergies: [NONE],
     diagnoses: [
-      { code: "K21.9", label: "GERD", date: "2024-08-11" },
+      { code: "K21.9", label: { en: "GERD", ar: "ارتجاع المريء" }, date: "2024-08-11" },
     ],
     prescriptions: [
-      { name: "Omeprazole", dose: "20 mg", frequency: "Once daily", refills: 1 },
+      { name: "Omeprazole", dose: "20 mg", frequency: { en: "Once daily", ar: "مرة يومياً" }, refills: 1 },
     ],
     visits: [
       {
         date: "2025-12-15",
         type: "Follow-up",
-        provider: "Dr. Amara Okafor",
-        reason: "Reflux symptoms",
-        notes: "Symptoms controlled on omeprazole. Lifestyle counseling given.",
+        provider: { en: "Dr. Khaled Al-Hashem", ar: "د. خالد الهاشم" },
+        reason: { en: "Reflux symptoms", ar: "أعراض الارتجاع" },
+        notes: { en: "Symptoms controlled on omeprazole. Lifestyle counseling given.", ar: "الأعراض مسيطر عليها بالأوميبرازول. تقديم نصائح نمط الحياة." },
       },
     ],
     documents: [
-      { id: "DOC-5188", title: "Visit Note — 12/15/2025", type: "Visit Note", date: "2025-12-15" },
+      { id: "DOC-5188", title: { en: "Visit Note — 15/12/2025", ar: "تقرير زيارة — ١٥/١٢/٢٠٢٥" }, type: "Visit Note", date: "2025-12-15" },
     ],
-    billing: [
-      { invoice: "INV-19844", date: "2025-12-15", amount: 0.0, status: "Approved" },
-    ],
+    billing: [{ invoice: "INV-19844", date: "2025-12-15", amount: 0.0, status: "Approved" }],
   },
   {
     id: "PT-1047",
-    firstName: "Sofia",
-    lastName: "Martinez",
+    name: { en: "Fatima Al-Mutairi", ar: "فاطمة المطيري" },
+    initials: "FM",
     dob: "2001-04-05",
     age: 25,
-    gender: "Female",
-    phone: "(415) 555-0205",
-    email: "sofia.martinez@example.com",
-    address: "1233 Folsom St, San Francisco, CA 94103",
-    insurance: "Kaiser Permanente",
-    memberId: "KP-009881245",
-    primaryProvider: "Janet Wu",
+    gender: G_F,
+    phone: "+965 6604 0205",
+    email: "f.almutairi@example.kw",
+    address: { en: "Block 9, Farwaniya, Kuwait", ar: "قطعة ٩، الفروانية، الكويت" },
+    insurance: "Bupa Arabia",
+    memberId: "BUP-009881245",
+    primaryProvider: { en: "Layla Al-Mutairi, NP", ar: "ليلى المطيري، ممارس تمريض" },
     lastVisit: "2026-06-25",
     nextAppointment: "2026-06-27",
-    balance: 50.0,
+    balance: 8.0,
     status: "Active",
-    allergies: ["Ibuprofen"],
+    allergies: [{ en: "Ibuprofen", ar: "الإيبوبروفين" }],
     diagnoses: [
-      { code: "J06.9", label: "Acute upper respiratory infection", date: "2026-06-25" },
+      { code: "J06.9", label: { en: "Acute upper respiratory infection", ar: "التهاب تنفسي علوي حاد" }, date: "2026-06-25" },
     ],
     prescriptions: [],
     visits: [
       {
         date: "2026-06-25",
         type: "Urgent",
-        provider: "Janet Wu",
-        reason: "Sore throat, congestion",
-        notes: "Likely viral URI. Supportive care. Rapid strep negative.",
+        provider: { en: "Layla Al-Mutairi, NP", ar: "ليلى المطيري، ممارس تمريض" },
+        reason: { en: "Sore throat, congestion", ar: "احتقان وألم في الحلق" },
+        notes: { en: "Likely viral URI. Supportive care. Rapid strep negative.", ar: "على الأرجح التهاب فيروسي. رعاية داعمة. فحص البكتيريا سلبي." },
       },
     ],
     documents: [
-      { id: "DOC-5740", title: "Rapid Strep Test", type: "Lab Result", date: "2026-06-25" },
+      { id: "DOC-5740", title: { en: "Rapid Strep Test", ar: "فحص البكتيريا السريع" }, type: "Lab Result", date: "2026-06-25" },
     ],
-    billing: [
-      { invoice: "INV-20501", date: "2026-06-25", amount: 50.0, status: "Pending" },
-    ],
+    billing: [{ invoice: "INV-20501", date: "2026-06-25", amount: 8.0, status: "Pending" }],
   },
   {
     id: "PT-1048",
-    firstName: "David",
-    lastName: "Goldberg",
+    name: { en: "Omar Haddad", ar: "عمر حداد" },
+    initials: "OH",
     dob: "1962-11-08",
     age: 63,
-    gender: "Male",
-    phone: "(415) 555-0221",
-    email: "david.goldberg@example.com",
-    address: "560 Divisadero St, San Francisco, CA 94117",
-    insurance: "Anthem Blue Cross",
-    memberId: "ABC-7741209",
-    primaryProvider: "Dr. Sofia Linden",
+    gender: G_M,
+    phone: "+965 9933 0221",
+    email: "o.haddad@example.kw",
+    address: { en: "Block 7, Salwa, Kuwait", ar: "قطعة ٧، سلوى، الكويت" },
+    insurance: "MetLife Gulf",
+    memberId: "MET-7741209",
+    primaryProvider: { en: "Dr. Yousef Al-Otaibi", ar: "د. يوسف العتيبي" },
     lastVisit: "2026-06-18",
     nextAppointment: "2026-07-15",
-    balance: 210.0,
+    balance: 25.0,
     status: "Active",
-    allergies: ["Codeine"],
+    allergies: [{ en: "Codeine", ar: "الكوديين" }],
     diagnoses: [
-      { code: "E11.9", label: "Type 2 diabetes mellitus", date: "2020-10-30" },
-      { code: "E78.5", label: "Hyperlipidemia", date: "2021-02-14" },
+      { code: "E11.9", label: { en: "Type 2 diabetes mellitus", ar: "السكري من النوع الثاني" }, date: "2020-10-30" },
+      { code: "E78.5", label: { en: "Hyperlipidemia", ar: "ارتفاع دهون الدم" }, date: "2021-02-14" },
     ],
     prescriptions: [
-      { name: "Metformin", dose: "500 mg", frequency: "Twice daily", refills: 4 },
-      { name: "Rosuvastatin", dose: "10 mg", frequency: "Once daily", refills: 2 },
+      { name: "Metformin", dose: "500 mg", frequency: { en: "Twice daily", ar: "مرتين يومياً" }, refills: 4 },
+      { name: "Rosuvastatin", dose: "10 mg", frequency: { en: "Once daily", ar: "مرة يومياً" }, refills: 2 },
     ],
     visits: [
       {
         date: "2026-06-18",
         type: "Follow-up",
-        provider: "Dr. Sofia Linden",
-        reason: "Diabetes & lipid review",
-        notes: "A1C 6.9. LDL improved. Continue therapy. Recheck in 3 months.",
+        provider: { en: "Dr. Yousef Al-Otaibi", ar: "د. يوسف العتيبي" },
+        reason: { en: "Diabetes & lipid review", ar: "مراجعة السكري والدهون" },
+        notes: { en: "A1C 6.9. LDL improved. Continue therapy. Recheck in 3 months.", ar: "السكر التراكمي ٦.٩. تحسن الكوليسترول. الاستمرار. إعادة الفحص بعد ٣ أشهر." },
       },
     ],
     documents: [
-      { id: "DOC-5650", title: "Comprehensive Metabolic Panel", type: "Lab Result", date: "2026-06-18" },
+      { id: "DOC-5650", title: { en: "Comprehensive Metabolic Panel", ar: "تحليل الأيض الشامل" }, type: "Lab Result", date: "2026-06-18" },
     ],
-    billing: [
-      { invoice: "INV-20461", date: "2026-06-18", amount: 210.0, status: "Submitted" },
-    ],
+    billing: [{ invoice: "INV-20461", date: "2026-06-18", amount: 25.0, status: "Submitted" }],
   },
   {
     id: "PT-1049",
-    firstName: "Grace",
-    lastName: "Kim",
+    name: { en: "Dana Al-Saleh", ar: "دانة الصالح" },
+    initials: "DS",
     dob: "1996-01-27",
     age: 30,
-    gender: "Female",
-    phone: "(415) 555-0238",
-    email: "grace.kim@example.com",
-    address: "201 Brannan St, San Francisco, CA 94107",
-    insurance: "Aetna",
-    memberId: "AET-2204518",
-    primaryProvider: "Dr. Daniel Reyes",
+    gender: G_F,
+    phone: "+965 6678 0238",
+    email: "d.alsaleh@example.kw",
+    address: { en: "Block 5, Shaab, Kuwait", ar: "قطعة ٥، الشعب، الكويت" },
+    insurance: "Bupa Arabia",
+    memberId: "BUP-2204518",
+    primaryProvider: { en: "Dr. Fatima Al-Sabah", ar: "د. فاطمة الصباح" },
     lastVisit: "2026-06-22",
     nextAppointment: null,
     balance: 0.0,
     status: "Active",
-    allergies: ["None known"],
+    allergies: [NONE],
     diagnoses: [
-      { code: "Z00.00", label: "General adult medical exam", date: "2026-06-22" },
+      { code: "Z00.00", label: { en: "General adult medical exam", ar: "فحص طبي عام للبالغين" }, date: "2026-06-22" },
     ],
     prescriptions: [],
     visits: [
       {
         date: "2026-06-22",
         type: "Annual",
-        provider: "Dr. Daniel Reyes",
-        reason: "Annual wellness exam",
-        notes: "Healthy. Routine labs ordered. Up to date on vaccinations.",
+        provider: { en: "Dr. Fatima Al-Sabah", ar: "د. فاطمة الصباح" },
+        reason: { en: "Annual wellness exam", ar: "الفحص السنوي" },
+        notes: { en: "Healthy. Routine labs ordered. Up to date on vaccinations.", ar: "بصحة جيدة. طلب تحاليل روتينية. التطعيمات محدثة." },
       },
     ],
     documents: [
-      { id: "DOC-5688", title: "CBC with Differential", type: "Lab Result", date: "2026-06-22" },
+      { id: "DOC-5688", title: { en: "CBC with Differential", ar: "تحليل دم شامل" }, type: "Lab Result", date: "2026-06-22" },
     ],
-    billing: [
-      { invoice: "INV-20470", date: "2026-06-22", amount: 0.0, status: "Approved" },
-    ],
+    billing: [{ invoice: "INV-20470", date: "2026-06-22", amount: 0.0, status: "Approved" }],
   },
   {
     id: "PT-1050",
-    firstName: "William",
-    lastName: "Foster",
+    name: { en: "Ahmad Al-Rashidi", ar: "أحمد الرشيدي" },
+    initials: "AR",
     dob: "1949-05-19",
     age: 77,
-    gender: "Male",
-    phone: "(415) 555-0254",
-    email: "william.foster@example.com",
-    address: "812 Clement St, San Francisco, CA 94118",
-    insurance: "Medicare",
-    memberId: "MCR-9P22-LM8",
-    primaryProvider: "Dr. Amara Okafor",
+    gender: G_M,
+    phone: "+965 9944 0254",
+    email: "a.alrashidi@example.kw",
+    address: { en: "Block 8, Rumaithiya, Kuwait", ar: "قطعة ٨، الرميثية، الكويت" },
+    insurance: "Al-Ahleia Insurance",
+    memberId: "AHL-9P22-LM8",
+    primaryProvider: { en: "Dr. Khaled Al-Hashem", ar: "د. خالد الهاشم" },
     lastVisit: "2025-11-04",
     nextAppointment: null,
-    balance: 488.75,
+    balance: 60.0,
     status: "Inactive",
-    allergies: ["Aspirin"],
+    allergies: [{ en: "Aspirin", ar: "الأسبرين" }],
     diagnoses: [
-      { code: "I10", label: "Essential hypertension", date: "2015-07-21" },
-      { code: "M54.5", label: "Low back pain", date: "2024-03-09" },
+      { code: "I10", label: { en: "Essential hypertension", ar: "ارتفاع ضغط الدم الأساسي" }, date: "2015-07-21" },
+      { code: "M54.5", label: { en: "Low back pain", ar: "ألم أسفل الظهر" }, date: "2024-03-09" },
     ],
     prescriptions: [
-      { name: "Hydrochlorothiazide", dose: "25 mg", frequency: "Once daily", refills: 0 },
+      { name: "Hydrochlorothiazide", dose: "25 mg", frequency: { en: "Once daily", ar: "مرة يومياً" }, refills: 0 },
     ],
     visits: [
       {
         date: "2025-11-04",
         type: "Follow-up",
-        provider: "Dr. Amara Okafor",
-        reason: "Hypertension & back pain",
-        notes: "BP elevated. Adjusted meds. PT referral for back pain.",
+        provider: { en: "Dr. Khaled Al-Hashem", ar: "د. خالد الهاشم" },
+        reason: { en: "Hypertension & back pain", ar: "ضغط الدم وألم الظهر" },
+        notes: { en: "BP elevated. Adjusted meds. PT referral for back pain.", ar: "ارتفاع الضغط. تعديل الأدوية. إحالة للعلاج الطبيعي لألم الظهر." },
       },
     ],
     documents: [
-      { id: "DOC-5099", title: "Lumbar X-Ray", type: "Imaging", date: "2025-11-04" },
-      { id: "DOC-5100", title: "PT Referral", type: "Referral", date: "2025-11-04" },
+      { id: "DOC-5099", title: { en: "Lumbar X-Ray", ar: "أشعة الفقرات القطنية" }, type: "Imaging", date: "2025-11-04" },
+      { id: "DOC-5100", title: { en: "Physiotherapy Referral", ar: "إحالة علاج طبيعي" }, type: "Referral", date: "2025-11-04" },
     ],
-    billing: [
-      { invoice: "INV-19720", date: "2025-11-04", amount: 488.75, status: "Denied" },
-    ],
+    billing: [{ invoice: "INV-19720", date: "2025-11-04", amount: 60.0, status: "Denied" }],
   },
   {
     id: "PT-1051",
-    firstName: "Priya",
-    lastName: "Sharma",
+    name: { en: "Hessa Al-Otaibi", ar: "حصة العتيبي" },
+    initials: "HO",
     dob: "1984-08-12",
     age: 41,
-    gender: "Female",
-    phone: "(415) 555-0269",
-    email: "priya.sharma@example.com",
-    address: "350 Mission Bay Blvd, San Francisco, CA 94158",
-    insurance: "UnitedHealthcare",
-    memberId: "UHC-661233047",
-    primaryProvider: "Dr. Priya Nair",
+    gender: G_F,
+    phone: "+965 6611 0269",
+    email: "h.alotaibi@example.kw",
+    address: { en: "Block 1, Mangaf, Kuwait", ar: "قطعة ١، المنقف، الكويت" },
+    insurance: "AXA Gulf",
+    memberId: "AXA-661233047",
+    primaryProvider: { en: "Dr. Ahmad Al-Failakawi", ar: "د. أحمد الفيلكاوي" },
     lastVisit: "2026-06-26",
     nextAppointment: "2026-06-27",
-    balance: 95.0,
+    balance: 15.0,
     status: "Active",
-    allergies: ["None known"],
+    allergies: [NONE],
     diagnoses: [
-      { code: "R51", label: "Headache", date: "2026-06-26" },
+      { code: "R51", label: { en: "Headache", ar: "الصداع" }, date: "2026-06-26" },
     ],
     prescriptions: [
-      { name: "Sumatriptan", dose: "50 mg", frequency: "As needed for migraine", refills: 1 },
+      { name: "Sumatriptan", dose: "50 mg", frequency: { en: "As needed for migraine", ar: "عند نوبة الشقيقة" }, refills: 1 },
     ],
     visits: [
       {
         date: "2026-06-26",
         type: "Follow-up",
-        provider: "Dr. Priya Nair",
-        reason: "Recurrent migraines",
-        notes: "Telehealth visit. Started triptan. Headache diary advised.",
+        provider: { en: "Dr. Ahmad Al-Failakawi", ar: "د. أحمد الفيلكاوي" },
+        reason: { en: "Recurrent migraines", ar: "صداع نصفي متكرر" },
+        notes: { en: "Telehealth visit. Started triptan. Headache diary advised.", ar: "زيارة عن بُعد. بدء التريبتان. يُنصح بتدوين الصداع." },
       },
     ],
     documents: [
-      { id: "DOC-5760", title: "Telehealth Visit Note — 06/26/2026", type: "Visit Note", date: "2026-06-26" },
+      { id: "DOC-5760", title: { en: "Telehealth Visit Note — 26/06/2026", ar: "تقرير زيارة عن بُعد — ٢٦/٠٦/٢٠٢٦" }, type: "Visit Note", date: "2026-06-26" },
     ],
-    billing: [
-      { invoice: "INV-20510", date: "2026-06-26", amount: 95.0, status: "Submitted" },
-    ],
+    billing: [{ invoice: "INV-20510", date: "2026-06-26", amount: 15.0, status: "Submitted" }],
   },
   {
     id: "PT-1052",
-    firstName: "Carlos",
-    lastName: "Mendoza",
+    name: { en: "Saud Al-Enezi", ar: "سعود العنزي" },
+    initials: "SE",
     dob: "1979-10-03",
     age: 46,
-    gender: "Male",
-    phone: "(415) 555-0277",
-    email: "carlos.mendoza@example.com",
-    address: "1100 Sunnydale Ave, San Francisco, CA 94134",
+    gender: G_M,
+    phone: "+965 9977 0277",
+    email: "s.alenezi@example.kw",
+    address: { en: "Block 11, Jahra, Kuwait", ar: "قطعة ١١، الجهراء، الكويت" },
     insurance: "Self-pay",
     memberId: "—",
-    primaryProvider: "Dr. Daniel Reyes",
+    primaryProvider: { en: "Dr. Fatima Al-Sabah", ar: "د. فاطمة الصباح" },
     lastVisit: "2026-06-10",
     nextAppointment: null,
-    balance: 260.0,
+    balance: 30.0,
     status: "Active",
-    allergies: ["None known"],
+    allergies: [NONE],
     diagnoses: [
-      { code: "N39.0", label: "Urinary tract infection", date: "2026-06-10" },
+      { code: "N39.0", label: { en: "Urinary tract infection", ar: "التهاب المسالك البولية" }, date: "2026-06-10" },
     ],
     prescriptions: [
-      { name: "Nitrofurantoin", dose: "100 mg", frequency: "Twice daily x5 days", refills: 0 },
+      { name: "Nitrofurantoin", dose: "100 mg", frequency: { en: "Twice daily for 5 days", ar: "مرتين يومياً لمدة ٥ أيام" }, refills: 0 },
     ],
     visits: [
       {
         date: "2026-06-10",
         type: "Urgent",
-        provider: "Dr. Daniel Reyes",
-        reason: "Dysuria",
-        notes: "Uncomplicated UTI. Urine culture sent. Antibiotics started.",
+        provider: { en: "Dr. Fatima Al-Sabah", ar: "د. فاطمة الصباح" },
+        reason: { en: "Dysuria", ar: "حُرقة في التبول" },
+        notes: { en: "Uncomplicated UTI. Urine culture sent. Antibiotics started.", ar: "التهاب مسالك بسيط. إرسال زراعة بول. بدء المضاد الحيوي." },
       },
     ],
     documents: [
-      { id: "DOC-5400", title: "Urinalysis & Culture", type: "Lab Result", date: "2026-06-10" },
+      { id: "DOC-5400", title: { en: "Urinalysis & Culture", ar: "تحليل وزراعة البول" }, type: "Lab Result", date: "2026-06-10" },
     ],
-    billing: [
-      { invoice: "INV-20360", date: "2026-06-10", amount: 260.0, status: "Pending" },
-    ],
+    billing: [{ invoice: "INV-20360", date: "2026-06-10", amount: 30.0, status: "Pending" }],
   },
   {
     id: "PT-1053",
-    firstName: "Hannah",
-    lastName: "Bergstrom",
+    name: { en: "Latifa Al-Failakawi", ar: "لطيفة الفيلكاوي" },
+    initials: "LF",
     dob: "1993-06-17",
     age: 33,
-    gender: "Female",
-    phone: "(415) 555-0288",
-    email: "hannah.bergstrom@example.com",
-    address: "2020 Lombard St, San Francisco, CA 94123",
-    insurance: "Humana",
-    memberId: "HUM-4408821",
-    primaryProvider: "Dr. Marcus Hale",
+    gender: G_F,
+    phone: "+965 6622 0288",
+    email: "l.alfailakawi@example.kw",
+    address: { en: "Block 2, Qadsiya, Kuwait", ar: "قطعة ٢، القادسية، الكويت" },
+    insurance: "Kuwait Insurance Co.",
+    memberId: "KIC-4408821",
+    primaryProvider: { en: "Dr. Mona Al-Rashid", ar: "د. منى الرشيد" },
     lastVisit: "2026-06-19",
     nextAppointment: "2026-07-03",
-    balance: 130.0,
+    balance: 20.0,
     status: "Active",
-    allergies: ["None known"],
+    allergies: [NONE],
     diagnoses: [
-      { code: "F41.1", label: "Generalized anxiety disorder", date: "2025-09-01" },
+      { code: "F41.1", label: { en: "Generalized anxiety disorder", ar: "اضطراب القلق العام" }, date: "2025-09-01" },
     ],
     prescriptions: [
-      { name: "Escitalopram", dose: "10 mg", frequency: "Once daily", refills: 2 },
+      { name: "Escitalopram", dose: "10 mg", frequency: { en: "Once daily", ar: "مرة يومياً" }, refills: 2 },
     ],
     visits: [
       {
         date: "2026-06-19",
         type: "Follow-up",
-        provider: "Dr. Marcus Hale",
-        reason: "Psychiatric follow-up",
-        notes: "Mood improved. Continue escitalopram. Therapy ongoing.",
+        provider: { en: "Dr. Mona Al-Rashid", ar: "د. منى الرشيد" },
+        reason: { en: "Psychiatric follow-up", ar: "متابعة نفسية" },
+        notes: { en: "Mood improved. Continue escitalopram. Therapy ongoing.", ar: "تحسن المزاج. الاستمرار على الإسيتالوبرام. العلاج مستمر." },
       },
     ],
     documents: [
-      { id: "DOC-5670", title: "Visit Note — 06/19/2026", type: "Visit Note", date: "2026-06-19" },
+      { id: "DOC-5670", title: { en: "Visit Note — 19/06/2026", ar: "تقرير زيارة — ١٩/٠٦/٢٠٢٦" }, type: "Visit Note", date: "2026-06-19" },
     ],
-    billing: [
-      { invoice: "INV-20465", date: "2026-06-19", amount: 130.0, status: "Approved" },
-    ],
+    billing: [{ invoice: "INV-20465", date: "2026-06-19", amount: 20.0, status: "Approved" }],
   },
   {
     id: "PT-1054",
-    firstName: "Thomas",
-    lastName: "Nguyen",
+    name: { en: "Nasser Al-Sabah", ar: "ناصر الصباح" },
+    initials: "NS",
     dob: "1958-09-28",
     age: 67,
-    gender: "Male",
-    phone: "(415) 555-0299",
-    email: "thomas.nguyen@example.com",
-    address: "640 Irving St, San Francisco, CA 94122",
-    insurance: "Medicare",
-    memberId: "MCR-4T18-QW3",
-    primaryProvider: "Dr. Sofia Linden",
+    gender: G_M,
+    phone: "+965 9966 0299",
+    email: "n.alsabah@example.kw",
+    address: { en: "Block 4, Adailiya, Kuwait", ar: "قطعة ٤، العديلية، الكويت" },
+    insurance: "Al-Ahleia Insurance",
+    memberId: "AHL-4T18-QW3",
+    primaryProvider: { en: "Dr. Yousef Al-Otaibi", ar: "د. يوسف العتيبي" },
     lastVisit: "2025-10-21",
     nextAppointment: null,
     balance: 0.0,
     status: "Inactive",
-    allergies: ["Shellfish"],
+    allergies: [{ en: "Shellfish", ar: "المأكولات البحرية" }],
     diagnoses: [
-      { code: "E11.9", label: "Type 2 diabetes mellitus", date: "2016-05-12" },
+      { code: "E11.9", label: { en: "Type 2 diabetes mellitus", ar: "السكري من النوع الثاني" }, date: "2016-05-12" },
     ],
     prescriptions: [
-      { name: "Glipizide", dose: "5 mg", frequency: "Once daily", refills: 1 },
+      { name: "Glipizide", dose: "5 mg", frequency: { en: "Once daily", ar: "مرة يومياً" }, refills: 1 },
     ],
     visits: [
       {
         date: "2025-10-21",
         type: "Follow-up",
-        provider: "Dr. Sofia Linden",
-        reason: "Diabetes management",
-        notes: "Stable. Encouraged follow-up; patient overdue for visit.",
+        provider: { en: "Dr. Yousef Al-Otaibi", ar: "د. يوسف العتيبي" },
+        reason: { en: "Diabetes management", ar: "متابعة السكري" },
+        notes: { en: "Stable. Encouraged follow-up; patient overdue for visit.", ar: "مستقر. تشجيع المتابعة؛ المريض متأخر عن الزيارة." },
       },
     ],
     documents: [
-      { id: "DOC-5010", title: "Hemoglobin A1C", type: "Lab Result", date: "2025-10-21" },
+      { id: "DOC-5010", title: { en: "Hemoglobin A1C", ar: "السكر التراكمي" }, type: "Lab Result", date: "2025-10-21" },
     ],
-    billing: [
-      { invoice: "INV-19602", date: "2025-10-21", amount: 0.0, status: "Approved" },
-    ],
+    billing: [{ invoice: "INV-19602", date: "2025-10-21", amount: 0.0, status: "Approved" }],
   },
   {
     id: "PT-1055",
-    firstName: "Olivia",
-    lastName: "Park",
+    name: { en: "Reem Al-Khalifa", ar: "ريم الخليفة" },
+    initials: "RK",
     dob: "2015-02-09",
     age: 11,
-    gender: "Female",
-    phone: "(415) 555-0301",
-    email: "park.family@example.com",
-    address: "3300 Taraval St, San Francisco, CA 94116",
-    insurance: "Blue Shield of California",
-    memberId: "BSC-771902244",
-    primaryProvider: "Dr. Daniel Reyes",
+    gender: G_F,
+    phone: "+965 9955 0301",
+    email: "alkhalifa.family@example.kw",
+    address: { en: "Block 3, Surra, Kuwait", ar: "قطعة ٣، السرة، الكويت" },
+    insurance: "Gulf Insurance Group",
+    memberId: "GIG-771902244",
+    primaryProvider: { en: "Dr. Fatima Al-Sabah", ar: "د. فاطمة الصباح" },
     lastVisit: "2026-06-23",
     nextAppointment: "2026-06-27",
     balance: 0.0,
     status: "Active",
-    allergies: ["Peanuts"],
+    allergies: [{ en: "Peanuts", ar: "الفول السوداني" }],
     diagnoses: [
-      { code: "Z00.00", label: "Routine child wellness exam", date: "2026-06-23" },
+      { code: "Z00.00", label: { en: "Routine child wellness exam", ar: "فحص دوري للأطفال" }, date: "2026-06-23" },
     ],
     prescriptions: [],
     visits: [
       {
         date: "2026-06-23",
         type: "Annual",
-        provider: "Dr. Daniel Reyes",
-        reason: "Well-child visit",
-        notes: "Growth on track. Vaccinations updated. EpiPen renewed.",
+        provider: { en: "Dr. Fatima Al-Sabah", ar: "د. فاطمة الصباح" },
+        reason: { en: "Well-child visit", ar: "زيارة فحص الطفل" },
+        notes: { en: "Growth on track. Vaccinations updated. EpiPen renewed.", ar: "النمو طبيعي. تحديث التطعيمات. تجديد حقنة الحساسية." },
       },
     ],
     documents: [
-      { id: "DOC-5695", title: "Immunization Record", type: "Visit Note", date: "2026-06-23" },
+      { id: "DOC-5695", title: { en: "Immunization Record", ar: "سجل التطعيمات" }, type: "Visit Note", date: "2026-06-23" },
     ],
-    billing: [
-      { invoice: "INV-20475", date: "2026-06-23", amount: 0.0, status: "Approved" },
-    ],
+    billing: [{ invoice: "INV-20475", date: "2026-06-23", amount: 0.0, status: "Approved" }],
   },
 ];
 
 export type Appointment = {
   id: string;
-  patient: string;
   patientId: string;
-  provider: string;
+  patient: Localized;
+  provider: Localized;
   type: ApptType;
-  room: string;
-  day: string; // e.g. "Mon", anchored to demo week of Jun 22–28 2026
+  room: Localized;
+  day: string;
   date: string;
   time: string;
   durationMin: number;
   status: ApptStatus;
 };
 
-// Demo week anchored to Mon Jun 22 – Sun Jun 28, 2026. "Today" = Sat Jun 27.
-export const TODAY_LABEL = "Saturday, June 27, 2026";
+export const TODAY: Localized = {
+  en: "Saturday, June 27, 2026",
+  ar: "السبت، ٢٧ يونيو ٢٠٢٦",
+};
+
+function room(n: number): Localized {
+  return { en: `Room ${n}`, ar: `غرفة ${n}` };
+}
+const TELEHEALTH: Localized = { en: "Telehealth", ar: "عن بُعد" };
+
+const pname = (id: string): Localized =>
+  PATIENTS.find((p) => p.id === id)!.name;
+const pprov = (id: string): Localized =>
+  PATIENTS.find((p) => p.id === id)!.primaryProvider;
 
 export const APPOINTMENTS: Appointment[] = [
-  { id: "APT-9001", patient: "James O'Brien", patientId: "PT-1044", provider: "Dr. Sofia Linden", type: "Follow-up", room: "Room 3", day: "Sat", date: "2026-06-27", time: "8:00 AM", durationMin: 30, status: "Checked In" },
-  { id: "APT-9002", patient: "Sofia Martinez", patientId: "PT-1047", provider: "Janet Wu", type: "Urgent", room: "Room 1", day: "Sat", date: "2026-06-27", time: "8:30 AM", durationMin: 20, status: "Confirmed" },
-  { id: "APT-9003", patient: "Olivia Park", patientId: "PT-1055", provider: "Dr. Daniel Reyes", type: "Annual", room: "Room 2", day: "Sat", date: "2026-06-27", time: "9:00 AM", durationMin: 40, status: "Confirmed" },
-  { id: "APT-9004", patient: "Priya Sharma", patientId: "PT-1051", provider: "Dr. Priya Nair", type: "Follow-up", room: "Telehealth", day: "Sat", date: "2026-06-27", time: "9:30 AM", durationMin: 20, status: "Confirmed" },
-  { id: "APT-9005", patient: "Marcus Thompson", patientId: "PT-1042", provider: "Dr. Amara Okafor", type: "Follow-up", room: "Room 4", day: "Sat", date: "2026-06-27", time: "10:15 AM", durationMin: 30, status: "Completed" },
-  { id: "APT-9006", patient: "Carlos Mendoza", patientId: "PT-1052", provider: "Dr. Daniel Reyes", type: "New Patient", room: "Room 2", day: "Sat", date: "2026-06-27", time: "11:00 AM", durationMin: 45, status: "No Show" },
-  { id: "APT-9007", patient: "Grace Kim", patientId: "PT-1049", provider: "Dr. Daniel Reyes", type: "Follow-up", room: "Room 2", day: "Sat", date: "2026-06-27", time: "1:00 PM", durationMin: 30, status: "Confirmed" },
-  { id: "APT-9008", patient: "David Goldberg", patientId: "PT-1048", provider: "Dr. Sofia Linden", type: "Follow-up", room: "Room 3", day: "Sat", date: "2026-06-27", time: "2:30 PM", durationMin: 30, status: "Confirmed" },
+  { id: "APT-9001", patientId: "PT-1044", patient: pname("PT-1044"), provider: pprov("PT-1044"), type: "Follow-up", room: room(3), day: "Sat", date: "2026-06-27", time: "8:00 AM", durationMin: 30, status: "Checked In" },
+  { id: "APT-9002", patientId: "PT-1047", patient: pname("PT-1047"), provider: pprov("PT-1047"), type: "Urgent", room: room(1), day: "Sat", date: "2026-06-27", time: "8:30 AM", durationMin: 20, status: "Confirmed" },
+  { id: "APT-9003", patientId: "PT-1055", patient: pname("PT-1055"), provider: pprov("PT-1055"), type: "Annual", room: room(2), day: "Sat", date: "2026-06-27", time: "9:00 AM", durationMin: 40, status: "Confirmed" },
+  { id: "APT-9004", patientId: "PT-1051", patient: pname("PT-1051"), provider: pprov("PT-1051"), type: "Follow-up", room: TELEHEALTH, day: "Sat", date: "2026-06-27", time: "9:30 AM", durationMin: 20, status: "Confirmed" },
+  { id: "APT-9005", patientId: "PT-1042", patient: pname("PT-1042"), provider: pprov("PT-1042"), type: "Follow-up", room: room(4), day: "Sat", date: "2026-06-27", time: "10:15 AM", durationMin: 30, status: "Completed" },
+  { id: "APT-9006", patientId: "PT-1052", patient: pname("PT-1052"), provider: pprov("PT-1052"), type: "New Patient", room: room(2), day: "Sat", date: "2026-06-27", time: "11:00 AM", durationMin: 45, status: "No Show" },
+  { id: "APT-9007", patientId: "PT-1049", patient: pname("PT-1049"), provider: pprov("PT-1049"), type: "Follow-up", room: room(2), day: "Sat", date: "2026-06-27", time: "1:00 PM", durationMin: 30, status: "Confirmed" },
+  { id: "APT-9008", patientId: "PT-1048", patient: pname("PT-1048"), provider: pprov("PT-1048"), type: "Follow-up", room: room(3), day: "Sat", date: "2026-06-27", time: "2:30 PM", durationMin: 30, status: "Confirmed" },
 
-  { id: "APT-9101", patient: "Elena Vasquez", patientId: "PT-1043", provider: "Janet Wu", type: "Follow-up", room: "Room 1", day: "Mon", date: "2026-06-22", time: "9:00 AM", durationMin: 30, status: "Completed" },
-  { id: "APT-9102", patient: "Aisha Rahman", patientId: "PT-1045", provider: "Dr. Daniel Reyes", type: "Follow-up", room: "Room 2", day: "Tue", date: "2026-06-23", time: "10:30 AM", durationMin: 30, status: "Completed" },
-  { id: "APT-9103", patient: "Hannah Bergstrom", patientId: "PT-1053", provider: "Dr. Marcus Hale", type: "Follow-up", room: "Room 5", day: "Wed", date: "2026-06-24", time: "2:00 PM", durationMin: 45, status: "Completed" },
-  { id: "APT-9104", patient: "David Goldberg", patientId: "PT-1048", provider: "Dr. Sofia Linden", type: "Annual", room: "Room 3", day: "Thu", date: "2026-06-25", time: "11:15 AM", durationMin: 40, status: "Completed" },
-  { id: "APT-9105", patient: "Robert Chen", patientId: "PT-1046", provider: "Dr. Amara Okafor", type: "Follow-up", room: "Room 4", day: "Fri", date: "2026-06-26", time: "3:00 PM", durationMin: 30, status: "No Show" },
-  { id: "APT-9106", patient: "Marcus Thompson", patientId: "PT-1042", provider: "Dr. Amara Okafor", type: "New Patient", room: "Room 4", day: "Fri", date: "2026-06-26", time: "9:45 AM", durationMin: 45, status: "Completed" },
+  { id: "APT-9101", patientId: "PT-1043", patient: pname("PT-1043"), provider: pprov("PT-1043"), type: "Follow-up", room: room(1), day: "Sun", date: "2026-06-21", time: "9:00 AM", durationMin: 30, status: "Completed" },
+  { id: "APT-9102", patientId: "PT-1045", patient: pname("PT-1045"), provider: pprov("PT-1045"), type: "Follow-up", room: room(2), day: "Mon", date: "2026-06-22", time: "10:30 AM", durationMin: 30, status: "Completed" },
+  { id: "APT-9103", patientId: "PT-1053", patient: pname("PT-1053"), provider: pprov("PT-1053"), type: "Follow-up", room: room(5), day: "Tue", date: "2026-06-23", time: "2:00 PM", durationMin: 45, status: "Completed" },
+  { id: "APT-9104", patientId: "PT-1048", patient: pname("PT-1048"), provider: pprov("PT-1048"), type: "Annual", room: room(3), day: "Wed", date: "2026-06-24", time: "11:15 AM", durationMin: 40, status: "Completed" },
+  { id: "APT-9105", patientId: "PT-1046", patient: pname("PT-1046"), provider: pprov("PT-1046"), type: "Follow-up", room: room(4), day: "Thu", date: "2026-06-25", time: "3:00 PM", durationMin: 30, status: "No Show" },
+  { id: "APT-9106", patientId: "PT-1042", patient: pname("PT-1042"), provider: pprov("PT-1042"), type: "New Patient", room: room(4), day: "Fri", date: "2026-06-26", time: "9:45 AM", durationMin: 45, status: "Completed" },
 ];
-
-export const INVOICES: BillingLine[] = PATIENTS.flatMap((p) =>
-  p.billing.map((b) => ({ ...b }))
-);
 
 export type InvoiceRow = {
   invoice: string;
-  patient: string;
+  patient: Localized;
   patientId: string;
   date: string;
-  services: string;
+  services: Localized;
   status: ClaimStatus;
   balance: number;
   total: number;
 };
 
 const GROSS_BY_INVOICE: Record<string, number> = {
-  "INV-20418": 385.0,
-  "INV-20102": 420.0,
-  "INV-20455": 240.0,
-  "INV-20488": 510.5,
-  "INV-20377": 295.0,
-  "INV-20501": 215.0,
-  "INV-20461": 460.0,
-  "INV-20470": 380.0,
-  "INV-19844": 180.0,
-  "INV-19720": 688.75,
-  "INV-20510": 220.0,
-  "INV-20360": 410.0,
-  "INV-20465": 330.0,
-  "INV-19602": 165.0,
-  "INV-20475": 295.0,
+  "INV-20418": 48.0,
+  "INV-20455": 40.0,
+  "INV-20488": 62.0,
+  "INV-20377": 38.0,
+  "INV-20501": 28.0,
+  "INV-20461": 55.0,
+  "INV-20470": 50.0,
+  "INV-19844": 22.0,
+  "INV-19720": 85.0,
+  "INV-20510": 30.0,
+  "INV-20360": 45.0,
+  "INV-20465": 42.0,
+  "INV-19602": 25.0,
+  "INV-20475": 35.0,
 };
 
-const SERVICE_BY_INVOICE: Record<string, string> = {
-  "INV-20418": "Office visit (99213), Lipid panel (80061)",
-  "INV-20102": "Annual physical (99395)",
-  "INV-20455": "Behavioral health follow-up (99214)",
-  "INV-20488": "Office visit (99214), A1C (83036)",
-  "INV-20377": "Office visit (99213), Spirometry (94010)",
-  "INV-20501": "Urgent visit (99214), Rapid strep (87880)",
-  "INV-20461": "Office visit (99214), CMP (80053)",
-  "INV-20470": "Annual wellness (99395), CBC (85025)",
-  "INV-19844": "Office visit (99213)",
-  "INV-19720": "Office visit (99214), Lumbar X-ray (72100)",
-  "INV-20510": "Telehealth visit (99214)",
-  "INV-20360": "Urgent visit (99213), Urinalysis (81001)",
-  "INV-20465": "Psychiatric follow-up (90833)",
-  "INV-19602": "Office visit (99213)",
-  "INV-20475": "Well-child visit (99393), Immunizations (90460)",
+const SERVICE_BY_INVOICE: Record<string, Localized> = {
+  "INV-20418": { en: "Office visit (99213), Lipid panel (80061)", ar: "زيارة عيادة (٩٩٢١٣)، تحليل دهون (٨٠٠٦١)" },
+  "INV-20455": { en: "Behavioral health follow-up (99214)", ar: "متابعة صحة نفسية (٩٩٢١٤)" },
+  "INV-20488": { en: "Office visit (99214), A1C (83036)", ar: "زيارة عيادة (٩٩٢١٤)، سكر تراكمي (٨٣٠٣٦)" },
+  "INV-20377": { en: "Office visit (99213), Spirometry (94010)", ar: "زيارة عيادة (٩٩٢١٣)، وظائف تنفس (٩٤٠١٠)" },
+  "INV-20501": { en: "Urgent visit (99214), Rapid strep (87880)", ar: "زيارة طارئة (٩٩٢١٤)، فحص بكتيريا (٨٧٨٨٠)" },
+  "INV-20461": { en: "Office visit (99214), CMP (80053)", ar: "زيارة عيادة (٩٩٢١٤)، تحليل أيض (٨٠٠٥٣)" },
+  "INV-20470": { en: "Annual wellness (99395), CBC (85025)", ar: "فحص سنوي (٩٩٣٩٥)، تحليل دم (٨٥٠٢٥)" },
+  "INV-19844": { en: "Office visit (99213)", ar: "زيارة عيادة (٩٩٢١٣)" },
+  "INV-19720": { en: "Office visit (99214), Lumbar X-ray (72100)", ar: "زيارة عيادة (٩٩٢١٤)، أشعة فقرات (٧٢١٠٠)" },
+  "INV-20510": { en: "Telehealth visit (99214)", ar: "زيارة عن بُعد (٩٩٢١٤)" },
+  "INV-20360": { en: "Urgent visit (99213), Urinalysis (81001)", ar: "زيارة طارئة (٩٩٢١٣)، تحليل بول (٨١٠٠١)" },
+  "INV-20465": { en: "Psychiatric follow-up (90833)", ar: "متابعة نفسية (٩٠٨٣٣)" },
+  "INV-19602": { en: "Office visit (99213)", ar: "زيارة عيادة (٩٩٢١٣)" },
+  "INV-20475": { en: "Well-child visit (99393), Immunizations (90460)", ar: "فحص طفل (٩٩٣٩٣)، تطعيمات (٩٠٤٦٠)" },
 };
 
 export const INVOICE_ROWS: InvoiceRow[] = PATIENTS.flatMap((p) =>
   p.billing.map((b) => ({
     invoice: b.invoice,
-    patient: `${p.firstName} ${p.lastName}`,
+    patient: p.name,
     patientId: p.id,
     date: b.date,
-    services: SERVICE_BY_INVOICE[b.invoice] ?? "Office visit (99213)",
+    services: SERVICE_BY_INVOICE[b.invoice] ?? { en: "Office visit (99213)", ar: "زيارة عيادة (٩٩٢١٣)" },
     status: b.status,
     balance: b.amount,
     total: GROSS_BY_INVOICE[b.invoice] ?? b.amount,
@@ -854,7 +835,7 @@ export const INVOICE_ROWS: InvoiceRow[] = PATIENTS.flatMap((p) =>
 export const ALL_RECORDS = PATIENTS.flatMap((p) =>
   p.documents.map((d) => ({
     ...d,
-    patient: `${p.firstName} ${p.lastName}`,
+    patient: p.name,
     patientId: p.id,
     provider: p.primaryProvider,
   }))
@@ -870,53 +851,60 @@ export const KPIS = {
     0
   ),
   newPatientsThisMonth: 9,
-  revenueThisMonth: 48250,
+  revenueThisMonth: 14820,
 };
 
 export const APPTS_BY_DAY = [
-  { day: "Mon", count: 14 },
-  { day: "Tue", count: 18 },
-  { day: "Wed", count: 16 },
-  { day: "Thu", count: 21 },
-  { day: "Fri", count: 19 },
-  { day: "Sat", count: 8 },
+  { day: { en: "Sun", ar: "الأحد" }, count: 14 },
+  { day: { en: "Mon", ar: "الإثنين" }, count: 18 },
+  { day: { en: "Tue", ar: "الثلاثاء" }, count: 16 },
+  { day: { en: "Wed", ar: "الأربعاء" }, count: 21 },
+  { day: { en: "Thu", ar: "الخميس" }, count: 19 },
+  { day: { en: "Sat", ar: "السبت" }, count: 8 },
 ];
 
 export const REVENUE_BY_MONTH = [
-  { month: "Jul", value: 39200 },
-  { month: "Aug", value: 41800 },
-  { month: "Sep", value: 38600 },
-  { month: "Oct", value: 44100 },
-  { month: "Nov", value: 42900 },
-  { month: "Dec", value: 47300 },
-  { month: "Jan", value: 40500 },
-  { month: "Feb", value: 43700 },
-  { month: "Mar", value: 45900 },
-  { month: "Apr", value: 46200 },
-  { month: "May", value: 49100 },
-  { month: "Jun", value: 48250 },
+  { month: { en: "Jul", ar: "يوليو" }, value: 11200 },
+  { month: { en: "Aug", ar: "أغسطس" }, value: 12400 },
+  { month: { en: "Sep", ar: "سبتمبر" }, value: 9800 },
+  { month: { en: "Oct", ar: "أكتوبر" }, value: 13100 },
+  { month: { en: "Nov", ar: "نوفمبر" }, value: 12900 },
+  { month: { en: "Dec", ar: "ديسمبر" }, value: 15300 },
+  { month: { en: "Jan", ar: "يناير" }, value: 10500 },
+  { month: { en: "Feb", ar: "فبراير" }, value: 13700 },
+  { month: { en: "Mar", ar: "مارس" }, value: 14200 },
+  { month: { en: "Apr", ar: "أبريل" }, value: 14900 },
+  { month: { en: "May", ar: "مايو" }, value: 16100 },
+  { month: { en: "Jun", ar: "يونيو" }, value: 14820 },
 ];
 
-export function formatCurrency(n: number): string {
-  return n.toLocaleString("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
+const MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MONTHS_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+
+// ---- Formatters -----------------------------------------------------------
+
+type Lang = "en" | "ar";
+
+/** KWD with 3 decimals (fils) — for invoices, balances, line items. */
+export function formatKWD(n: number, lang: Lang): string {
+  const num = n.toLocaleString("en-US", {
+    minimumFractionDigits: 3,
+    maximumFractionDigits: 3,
   });
+  return `${num} ${CURRENCY[lang]}`;
 }
 
-export function formatCurrencyCents(n: number): string {
-  return n.toLocaleString("en-US", { style: "currency", currency: "USD" });
+/** KWD rounded to whole dinars with grouping — for revenue & KPI totals. */
+export function formatKWDk(n: number, lang: Lang): string {
+  const num = Math.round(n).toLocaleString("en-US");
+  return `${num} ${CURRENCY[lang]}`;
 }
 
-export function formatDate(iso: string): string {
+export function formatDate(iso: string, lang: Lang): string {
   if (!iso) return "—";
   const [y, m, d] = iso.split("-");
-  const months = [
-    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
-  ];
-  return `${months[parseInt(m, 10) - 1]} ${parseInt(d, 10)}, ${y}`;
+  const months = lang === "ar" ? MONTHS_AR : MONTHS_EN;
+  return `${parseInt(d, 10)} ${months[parseInt(m, 10) - 1]} ${y}`;
 }
 
 export function getPatient(id: string): Patient | undefined {

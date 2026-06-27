@@ -5,36 +5,39 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 215 35% 15%;
+    --foreground: 216 40% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 215 35% 15%;
+    --card-foreground: 216 40% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 215 35% 15%;
+    --popover-foreground: 216 40% 12%;
 
-    /* Navy blue — overridable from Settings via JS */
-    --primary: 212 58% 24%;
+    /* Navy #0A1628 — overridable from Settings via JS */
+    --primary: 216 60% 10%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 205 35% 96%;
-    --secondary-foreground: 212 45% 22%;
+    --secondary: 210 20% 97%;
+    --secondary-foreground: 216 40% 18%;
 
-    --muted: 210 30% 96%;
-    --muted-foreground: 215 16% 47%;
+    --muted: 210 20% 97%;
+    --muted-foreground: 215 16% 46%;
 
-    /* Teal accent */
-    --accent: 174 62% 39%;
+    /* Teal #0D9488 */
+    --accent: 175 84% 32%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 214 25% 90%;
-    --input: 214 25% 90%;
-    --ring: 174 62% 39%;
+    --border: 214 20% 91%;
+    --input: 214 20% 89%;
+    --ring: 175 84% 32%;
 
-    --radius: 0.75rem;
+    --radius: 0.625rem;
+
+    /* Fixed navy for the sidebar, independent of the themeable primary */
+    --sidebar: 216 56% 7%;
   }
 }
 
@@ -44,33 +47,21 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    font-feature-settings: "cv11", "ss01";
+  }
+  body.font-arabic {
+    font-family: var(--font-cairo), system-ui, sans-serif;
+  }
+  body.font-arabic .font-mono {
+    font-family: var(--font-geist-mono), monospace;
   }
 }
 
-/* Subtle medical grid / gradient helpers */
-.bg-grid {
-  background-image: radial-gradient(
-    hsl(var(--primary) / 0.06) 1px,
-    transparent 1px
-  );
-  background-size: 22px 22px;
+/* Minimal table zebra striping */
+.zebra tbody tr:nth-child(even) {
+  background-color: #fafafa;
 }
 
-.hero-gradient {
-  background:
-    radial-gradient(
-      ellipse 80% 60% at 50% -10%,
-      hsl(var(--accent) / 0.12),
-      transparent
-    ),
-    linear-gradient(180deg, hsl(var(--secondary)), hsl(0 0% 100%));
-}
-
-.chat-scroll::-webkit-scrollbar {
-  width: 6px;
-}
-.chat-scroll::-webkit-scrollbar-thumb {
-  background: hsl(var(--border));
-  border-radius: 9999px;
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
