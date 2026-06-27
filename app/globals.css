@@ -2,26 +2,75 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: 0 0% 100%;
+    --foreground: 215 35% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 35% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 35% 15%;
+
+    /* Navy blue — overridable from Settings via JS */
+    --primary: 212 58% 24%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 205 35% 96%;
+    --secondary-foreground: 212 45% 22%;
+
+    --muted: 210 30% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    /* Teal accent */
+    --accent: 174 62% 39%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 25% 90%;
+    --input: 214 25% 90%;
+    --ring: 174 62% 39%;
+
+    --radius: 0.75rem;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+/* Subtle medical grid / gradient helpers */
+.bg-grid {
+  background-image: radial-gradient(
+    hsl(var(--primary) / 0.06) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+}
+
+.hero-gradient {
+  background:
+    radial-gradient(
+      ellipse 80% 60% at 50% -10%,
+      hsl(var(--accent) / 0.12),
+      transparent
+    ),
+    linear-gradient(180deg, hsl(var(--secondary)), hsl(0 0% 100%));
+}
+
+.chat-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 9999px;
 }
